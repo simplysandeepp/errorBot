@@ -1,0 +1,513 @@
+Phase 1 — Product Concept Definition
+
+Define the exact behavior of the chatbot.
+
+1. Main Purpose
+
+User pastes code.
+
+User asks a question about the code.
+
+System finds:
+
+bugs
+
+logical errors
+
+syntax errors
+
+improvements.
+
+2. Supported Languages
+
+Python
+
+Java
+
+C++
+
+JavaScript
+
+3. Main Capabilities
+
+The chatbot should:
+
+explain errors
+
+simplify complex code
+
+suggest fixes
+
+explain how code works
+
+teach beginner concepts.
+
+4. Explanation Style
+
+Responses must be:
+
+beginner friendly
+
+short
+
+step-by-step
+
+simple words.
+
+Phase 2 — UX Flow Design
+
+Define how the user interacts with the page.
+
+User Flow
+
+User opens website
+
+User pastes code in code box
+
+User writes question
+
+User clicks Analyze
+
+Chatbot responds with explanation.
+
+Page Layout
+
+Single page interface.
+
+Sections:
+
+Header
+Code Input Section
+User Question Box
+Analyze Button
+Chat Response Area
+History
+Code Input Placement
+
+Code box must be directly visible on page.
+
+Layout concept:
+
+--------------------------------
+ HEADER
+--------------------------------
+
+ Code Input Box
+ (large textarea)
+
+--------------------------------
+
+ Ask about your code
+ [input box]
+
+ [Analyze Button]
+
+--------------------------------
+
+ AI Response
+--------------------------------
+Phase 3 — UI / Visual Design System
+
+Design the premium look.
+
+Background Style
+
+White minimal theme.
+
+Features:
+
+pure white background
+
+light grid pattern
+
+very thin lines
+
+subtle glass panels.
+
+Liquid Premium Effect
+
+Use:
+
+backdrop blur
+
+glass transparency
+
+smooth shadows
+
+rounded cards.
+
+Color Palette
+
+Primary colors:
+
+white
+soft black
+light grey
+very subtle border
+
+Avoid heavy colors.
+
+Typography
+
+Recommended fonts:
+
+Main UI font
+Inter
+
+Code font
+JetBrains Mono
+
+UI Elements
+
+Key components:
+
+glass cards
+
+floating input panels
+
+animated buttons
+
+code blocks
+
+copy buttons.
+
+Phase 4 — Frontend Architecture
+
+Technology:
+
+HTML
+
+TailwindCSS
+
+Vanilla JavaScript.
+
+No frameworks.
+
+Folder Structure
+frontend/
+   index.html
+   styles/
+       tailwind.css
+   js/
+       chat.js
+       api.js
+       ui.js
+Frontend Components
+
+Code Editor Area
+
+Question Input
+
+Send Button
+
+Chat Output
+
+History Panel.
+
+Code Input Component
+
+Large textarea or lightweight editor.
+
+Requirements:
+
+syntax highlighting
+
+scrollable
+
+paste friendly
+
+multi-line.
+
+Possible lightweight editors:
+
+CodeMirror
+
+Monaco (optional).
+
+Phase 5 — Backend Architecture
+
+Backend handles:
+
+RAG
+
+error detection
+
+response generation.
+
+Recommended stack:
+
+Python
+FastAPI
+SQLite
+Embedding model
+LLM API
+Backend Modules
+
+Main modules:
+
+api_server
+rag_retriever
+error_detector
+embedding_service
+response_builder
+database
+API Endpoints
+
+Endpoints needed:
+
+/analyze-code
+/chat
+/get-history
+Phase 6 — Error Detection Engine
+
+Before RAG retrieval, detect issues.
+
+Process:
+
+detect language
+
+parse code
+
+detect common error patterns.
+
+Examples:
+
+Python
+
+indentation error
+
+index error
+
+variable not defined.
+
+Java
+
+missing semicolon
+
+class naming issues.
+
+C++
+
+pointer misuse
+
+segmentation risk.
+
+JavaScript
+
+undefined variables
+
+async mistakes.
+
+Phase 7 — RAG Knowledge Base
+
+Create dataset of coding problems.
+
+Each entry contains:
+
+language
+error pattern
+example code
+simple explanation
+corrected code
+tip
+Example Entry
+
+Language: Python
+
+Error: IndexError
+
+Explanation:
+
+You tried to access a list position that doesn't exist.
+
+Fix:
+
+Check list length before accessing.
+
+Dataset Categories
+
+Store:
+
+syntax errors
+
+runtime errors
+
+logic bugs
+
+beginner mistakes
+
+best practices.
+
+Phase 8 — Embedding & Retrieval
+
+Use vector embeddings.
+
+Steps:
+
+convert user query to embedding
+
+search similar entries
+
+retrieve top matches.
+
+Embedding Model
+
+Lightweight models:
+
+MiniLM
+E5-small
+BGE-small
+Storage
+
+Vectors stored in:
+
+SQLite
+
+or
+
+SQLite + vector extension
+Phase 9 — RAG Context Building
+
+Build context before sending to LLM.
+
+Context includes:
+
+user code
+user question
+detected language
+retrieved errors
+retrieved fixes
+Context Example
+User Code:
+...
+
+User Question:
+...
+
+Relevant Debug Knowledge:
+...
+Phase 10 — LLM Response Layer
+
+The LLM generates explanation.
+
+Rules:
+
+simple language
+
+beginner friendly
+
+step-by-step
+
+include corrected code.
+
+Response Format
+
+Always structured:
+
+Problem
+
+Why it happens
+
+Simple explanation
+
+Corrected code
+
+Tip
+Phase 11 — Performance Optimization
+
+Important for fast chatbot.
+
+Browser Cache
+
+Store:
+
+previous code
+
+responses
+
+recent queries.
+
+Storage methods:
+
+localStorage
+IndexedDB
+Backend Cache
+
+Cache frequent queries.
+
+Use:
+
+SQLite
+or
+in-memory cache
+Streaming Responses
+
+Send response gradually to frontend.
+
+This improves perceived speed.
+
+Phase 12 — Chat History System
+
+Store user sessions.
+
+Fields:
+
+question
+code
+response
+language
+timestamp
+
+Storage:
+
+browser cache
+
+SQLite backup.
+
+Phase 13 — Security & Validation
+
+Protect the system.
+
+Rules:
+
+limit code length
+
+sanitize inputs
+
+block system commands
+
+prevent prompt injection.
+
+Phase 14 — Testing
+
+Test scenarios:
+
+syntax errors
+
+logical bugs
+
+missing variables
+
+wrong loops
+
+recursion errors.
+
+Also test:
+
+frontend speed
+
+RAG accuracy
+
+explanation clarity.
+
+Phase 15 — Deployment
+
+Frontend:
+Netlify
+
+Backend:
+render
+
+Database:
+
+SQLite
